@@ -1,72 +1,64 @@
-# Australian Weather Rain Prediction
+# Australian Weather — Rain Classification
 
-## Project Overview
+A machine learning notebook exploring how historical Australian weather observations can be used for binary rainfall classification.
 
-This project uses machine learning to predict whether it will rain tomorrow in Australia based on historical weather observations.
+## Research Question
 
-Two classification models were developed and compared:
+Can weather measurements help distinguish days with and without rainfall, and how do Logistic Regression and Random Forest compare on this task?
 
-* Random Forest Classifier
-* Logistic Regression
+## Dataset and Features
 
-## Dataset
+The project uses historical weather observations with fields related to temperature, humidity, wind, pressure, and rainfall.
 
-The project uses the Australian weather dataset containing historical weather measurements such as:
+**Important target-label note:** The existing project description identifies `RainToday` as the prediction target and says it was derived from `RainTomorrow`. These are different prediction tasks. The exact label transformation and feature availability must be checked in the notebook before interpreting the results as next-day rainfall forecasting.
 
-* Temperature
-* Humidity
-* Wind speed and direction
-* Pressure
-* Rainfall
+## Approach
 
-Target variable:
+1. Explore the dataset and relevant features.
+2. Prepare categorical and numerical predictors.
+3. Engineer date-related seasonal features.
+4. Train Logistic Regression and Random Forest classifiers.
+5. Compare classification performance.
 
-* `RainToday` (derived from the original `RainTomorrow` column to prevent data leakage)
+## Technologies
 
-## Objectives
+- Python
+- Pandas
+- NumPy
+- scikit-learn
+- Matplotlib
+- Jupyter Notebook
 
-* Perform exploratory data analysis
-* Engineer seasonal features from dates
-* Build preprocessing pipelines
-* Train and optimize machine learning models
-* Evaluate model performance using classification metrics
-* Compare model effectiveness for rainfall prediction
+## Reported Result
 
-## Technologies Used
+The earlier README reports a true-positive rate of approximately 70% for Random Forest. This figure has not been independently reproduced here and should be checked against the notebook's evaluation output, target definition, and test-set construction.
 
-* Python
-* Pandas
-* NumPy
-* Scikit-learn
-* Matplotlib
-* Jupyter Notebook
+## Repository Contents
 
-## Results
-
-The Random Forest Classifier achieved the best overall performance and a True Positive Rate of 70%, demonstrating stronger capability in identifying rainy days compared to Logistic Regression.
-
-## How to Run
-
-1. Clone the repository:
-
-```bash
-git clone https://github.com/YOUR_USERNAME/australian-weather-rain-prediction.git
+```text
+.
+├── australian-weather-rain-prediction.ipynb
+└── README.md
 ```
 
-2. Install dependencies:
+## Running the Notebook
 
-```bash
-pip install -r requirements.txt
-```
-
-3. Launch Jupyter Notebook:
+Install the packages imported in the notebook and open it with Jupyter:
 
 ```bash
 jupyter notebook
 ```
 
-4. Open:
+A `requirements.txt` file is not currently present, so dependency installation must be completed manually until one is added.
 
-```text
-australian-weather-rain-prediction.ipynb
-```
+## Limitations and Next Steps
+
+- Verify the target variable and prediction horizon.
+- Confirm that no target-derived features leak into the model inputs.
+- Report precision, recall, F1-score, confusion matrix, and evaluation split.
+- Document the source and date range of the dataset.
+
+## Author
+
+Jehosaphat Brobbey Impiani  
+[GitHub](https://github.com/Slimjoey56)
